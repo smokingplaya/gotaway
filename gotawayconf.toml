@@ -8,21 +8,21 @@
   max_connections = 10000
   hot_reload = true
 
-# Declaring Mashonka service
+# Declaring ours HTTP service
 
-[services.mashonka]
-service_name = "mashonka"
+[services.httpserv]
+service_name = "httpserv"
 ip_address = "127.0.0.1"
 port = 6631
 
-## Declaring Mashonka service's health check
+## Declaring ours HTTP service's health check
 
-[services.mashonka.health_check]
+[services.httpserv.health_check]
 interval = "5s"
 path = "/"
 
-## Declaring Mashonka service's health check
+## Declaring ours HTTP service's health check
 
-[services.mashonka.health_check.expected]
+[services.httpserv.health_check.expected]
 status_code = "=200"
 contains_headers = { "Content-Type" = "application/json" }
