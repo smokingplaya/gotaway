@@ -8,11 +8,12 @@ import (
 	"time"
 
 	"gotaway/src/config"
+	"gotaway/src/logger"
 	"gotaway/src/watcher"
 )
 
 func main() {
-	slog.SetLogLoggerLevel(slog.LevelDebug)
+	slog.SetDefault(logger.New())
 
 	configuration, err := config.LoadConfiguration()
 

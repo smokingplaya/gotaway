@@ -57,3 +57,25 @@ service = "id"
 path = "/frontend/signin?utm_source={currentRequest.query.utm_source}" # /frontend/signin endpoint of "id" service
 rate-limit = 0
 ```
+
+## Building
+### `Debug` mode
+```
+go build -o gotaway-release -tags debug ./src
+```
+
+### Release mode
+```
+go build -o gotaway-release ./src
+```
+
+### Run in `debug` mode
+```
+go run -tags debug ./src
+```
+
+---
+<!-- ALWAYS should be in the end of the file -->
+<div align="center">
+  <img src="./.github/assets/authors.png" width="90%"/>
+</div>
