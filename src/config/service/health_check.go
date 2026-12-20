@@ -19,7 +19,7 @@ func (servhc ConfigurationServiceHealthCheck) GetService() *ConfigurationService
 	return servhc.service
 }
 
-func (servhc ConfigurationServiceHealthCheck) SetService(service *ConfigurationService) {
+func (servhc *ConfigurationServiceHealthCheck) SetService(service *ConfigurationService) {
 	if servhc.service != nil {
 		slog.Error("unable to SetService on ConfigurationServiceHealthCheck - already setted")
 		return
