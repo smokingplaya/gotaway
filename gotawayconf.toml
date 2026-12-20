@@ -1,0 +1,27 @@
+# Gotaway's default configuration
+# ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧   learning purposes only
+
+[general]
+  service_name = "Gotaway Default"
+  ip_address = "0.0.0.0"
+  port = 8080
+  max_connections = 10000
+  hot_reload = true
+
+# Declaring Mashonka service
+
+[services.Mashonka]
+ip_address = "127.0.0.1"
+port = 6631
+
+## Declaring Mashonka service's health check
+
+[services.Mashonka.health_check]
+interval = "5s"
+path = "/"
+
+## Declaring Mashonka service's health check
+
+[services.Mashonka.health_check.expected]
+status_code = "=200"
+contains_headers = { "Content-Type" = "application/json" }
