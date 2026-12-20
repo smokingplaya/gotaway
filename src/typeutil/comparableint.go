@@ -21,6 +21,7 @@ func (ci ComparableInt) IsMatches(difInt int) bool {
 	case "=": return ci.inner == difInt
 	default:
 		slog.Error("comparableint.IsMatches unknown operator", "operator", ci.comparableOperator)
+		// ? todo should it panic
 		panic("comparableint.IsMatches unknown operator, read the logs for more info")
 	}
 }
@@ -30,6 +31,8 @@ func deserialize(rawci string) (ci ComparableInt, err error) {
 
 	var op string
 
+	// todo it is stupid
+	// but for now i do not have any idea how to make it better way 
 	switch {
 	case strings.HasPrefix(rawci, ">="):
 		op = ">="
@@ -67,7 +70,7 @@ func (ci *ComparableInt) UnmarshalText(data []byte) (err error) {
 	deserialized, err := deserialize(string(data))
 
 	if err == nil {
-		ci = &deserialized
+		*ci = deserialized
 	}
 
 	return

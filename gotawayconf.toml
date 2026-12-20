@@ -10,18 +10,19 @@
 
 # Declaring Mashonka service
 
-[services.Mashonka]
+[services.mashonka]
+service_name = "mashonka"
 ip_address = "127.0.0.1"
 port = 6631
 
 ## Declaring Mashonka service's health check
 
-[services.Mashonka.health_check]
+[services.mashonka.health_check]
 interval = "5s"
 path = "/"
 
 ## Declaring Mashonka service's health check
 
-[services.Mashonka.health_check.expected]
+[services.mashonka.health_check.expected]
 status_code = "=200"
 contains_headers = { "Content-Type" = "application/json" }

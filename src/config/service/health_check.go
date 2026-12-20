@@ -60,7 +60,7 @@ func (servhc ConfigurationServiceHealthCheck) DoHealthCheck() (err error) {
 // service.health_check.expected
 type ConfigurationServiceHealthCheckExpected struct {
 	StatusCode typeutil.ComparableInt `toml:"status_code"`
-	ContainsHeaders map[string]string // basic eq operation
+	ContainsHeaders map[string]string `toml:"contains_headers"` // basic eq operation
 }
 
 func (servhce ConfigurationServiceHealthCheckExpected) IsMatchResponse(response *http.Response) (err error) {
